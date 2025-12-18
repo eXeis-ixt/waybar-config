@@ -1,0 +1,377 @@
+@import "../omarchy/current/theme/waybar.css";
+
+/* ============================================
+   MODERN WAYBAR THEME
+   ============================================ */
+
+* {
+  border: none;
+  border-radius: 0;
+  font-family: 'CaskaydiaMono Nerd Font', 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 13px;
+  min-height: 0;
+  font-weight: 500;
+  background-color: transparent;
+  color: inherit;
+}
+
+/* ============================================
+   MAIN BAR
+   ============================================ */
+
+window#waybar {
+  background: transparent;
+  transition: background-color 0.3s ease;
+}
+
+/* Module Groups */
+.modules-left,
+.modules-center,
+.modules-right {
+  background: rgba(30, 30, 46, 0.9);
+  border-radius: 16px;
+  padding: 4px 8px;
+  margin: 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.modules-left {
+  margin-left: 0;
+}
+
+.modules-right {
+  margin-right: 0;
+}
+
+/* ============================================
+   WORKSPACES
+   ============================================ */
+
+#workspaces {
+  background: transparent;
+  padding: 0 4px;
+}
+
+#workspaces button {
+  all: initial;
+  min-width: 28px;
+  padding: 4px 10px;
+  margin: 2px 3px;
+  border-radius: 10px;
+  background: rgba(88, 91, 112, 0.3);
+  color: #cdd6f4;
+  font-size: 14px;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+#workspaces button:hover {
+  background: rgba(116, 199, 236, 0.4);
+  box-shadow: 0 4px 8px rgba(116, 199, 236, 0.3);
+}
+
+#workspaces button.active {
+  background: linear-gradient(135deg, rgba(137, 180, 250, 0.8), rgba(116, 199, 236, 0.8));
+  color: #1e1e2e;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(137, 180, 250, 0.5);
+}
+
+#workspaces button.urgent {
+  background: linear-gradient(135deg, rgba(243, 139, 168, 0.8), rgba(235, 160, 172, 0.8));
+  color: #1e1e2e;
+  box-shadow: 0 0 10px rgba(243, 139, 168, 0.7);
+}
+
+#workspaces button.empty {
+  opacity: 0.4;
+  background: rgba(88, 91, 112, 0.2);
+}
+
+/* ============================================
+   WINDOW TITLE
+   ============================================ */
+
+#window {
+  padding: 6px 14px;
+  margin: 0 8px;
+  border-radius: 10px;
+  background: rgba(88, 91, 112, 0.2);
+  color: #cdd6f4;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+#window.empty {
+  background: transparent;
+  padding: 0;
+  margin: 0;
+}
+
+/* ============================================
+   CLOCK
+   ============================================ */
+
+#clock {
+  padding: 6px 16px;
+  margin: 0 4px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(137, 180, 250, 0.25), rgba(116, 199, 236, 0.25));
+  color: #cdd6f4;
+  font-weight: 700;
+  font-size: 13px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(137, 180, 250, 0.15);
+}
+
+#clock:hover {
+  background: linear-gradient(135deg, rgba(137, 180, 250, 0.35), rgba(116, 199, 236, 0.35));
+  box-shadow: 0 3px 12px rgba(137, 180, 250, 0.3);
+}
+
+/* ============================================
+   SYSTEM MODULES
+   ============================================ */
+
+#cpu,
+#memory,
+#temperature,
+#battery,
+#network,
+#pulseaudio,
+#bluetooth,
+#custom-omarchy,
+#custom-update,
+#custom-screenrecording-indicator {
+  padding: 5px 12px;
+  margin: 2px 4px;
+  border-radius: 10px;
+  background: rgba(88, 91, 112, 0.25);
+  color: #cdd6f4;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#cpu:hover,
+#memory:hover,
+#temperature:hover {
+  background: rgba(166, 227, 161, 0.4);
+  box-shadow: 0 4px 8px rgba(166, 227, 161, 0.2);
+}
+
+/* CPU States */
+#cpu.warning {
+  background: rgba(249, 226, 175, 0.35);
+  color: #fab387;
+}
+
+#cpu.critical {
+  background: rgba(243, 139, 168, 0.5);
+  color: #f38ba8;
+}
+
+/* Memory States */
+#memory.warning {
+  background: rgba(249, 226, 175, 0.35);
+  color: #fab387;
+}
+
+#memory.critical {
+  background: rgba(243, 139, 168, 0.5);
+  color: #f38ba8;
+}
+
+/* ============================================
+   NETWORK
+   ============================================ */
+
+#network {
+  padding: 5px 12px;
+}
+
+#network:hover {
+  background: rgba(137, 180, 250, 0.4);
+  box-shadow: 0 4px 8px rgba(137, 180, 250, 0.2);
+}
+
+#network.disconnected {
+  background: rgba(243, 139, 168, 0.3);
+  color: #f38ba8;
+}
+
+/* ============================================
+   BATTERY
+   ============================================ */
+
+#battery {
+  padding: 5px 12px;
+}
+
+#battery:hover {
+  background: rgba(166, 227, 161, 0.4);
+  box-shadow: 0 4px 8px rgba(166, 227, 161, 0.2);
+}
+
+#battery.charging {
+  background: rgba(166, 227, 161, 0.35);
+  color: #a6e3a1;
+}
+
+#battery.warning:not(.charging) {
+  background: rgba(249, 226, 175, 0.35);
+  color: #fab387;
+}
+
+#battery.critical:not(.charging) {
+  background: rgba(243, 139, 168, 0.5);
+  color: #f38ba8;
+}
+
+/* ============================================
+   AUDIO
+   ============================================ */
+
+#pulseaudio {
+  padding: 5px 12px;
+}
+
+#pulseaudio:hover {
+  background: rgba(245, 194, 231, 0.4);
+  box-shadow: 0 4px 8px rgba(245, 194, 231, 0.2);
+}
+
+#pulseaudio.muted {
+  background: rgba(243, 139, 168, 0.3);
+  color: #f38ba8;
+}
+
+/* ============================================
+   BLUETOOTH
+   ============================================ */
+
+#bluetooth {
+  padding: 5px 12px;
+}
+
+#bluetooth:hover {
+  background: rgba(137, 180, 250, 0.4);
+  box-shadow: 0 4px 8px rgba(137, 180, 250, 0.2);
+}
+
+#bluetooth.disabled {
+  opacity: 0.5;
+}
+
+#bluetooth.connected {
+  background: rgba(137, 180, 250, 0.35);
+  color: #89b4fa;
+}
+
+/* ============================================
+   CUSTOM MODULES
+   ============================================ */
+
+#custom-omarchy {
+  padding: 5px 12px;
+  font-size: 16px;
+  margin-right: 6px;
+}
+
+#custom-omarchy:hover {
+  background: linear-gradient(135deg, rgba(137, 180, 250, 0.5), rgba(203, 166, 247, 0.5));
+  box-shadow: 0 4px 12px rgba(137, 180, 250, 0.3);
+}
+
+#custom-update {
+  padding: 5px 10px;
+  font-size: 11px;
+  background: rgba(249, 226, 175, 0.3);
+  color: #fab387;
+}
+
+#custom-update:hover {
+  background: rgba(249, 226, 175, 0.5);
+}
+
+#custom-screenrecording-indicator {
+  padding: 5px 10px;
+  font-size: 11px;
+}
+
+#custom-screenrecording-indicator.active {
+  background: rgba(243, 139, 168, 0.5);
+  color: #f38ba8;
+  box-shadow: 0 0 10px rgba(243, 139, 168, 0.7);
+}
+
+/* ============================================
+   TRAY
+   ============================================ */
+
+#tray {
+  padding: 0 8px;
+  background: transparent;
+}
+
+#tray > .passive {
+  -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+  -gtk-icon-effect: highlight;
+  background: rgba(243, 139, 168, 0.3);
+  border-radius: 8px;
+  padding: 3px;
+}
+
+#tray menu {
+  background: rgba(30, 30, 46, 0.95);
+  border-radius: 12px;
+  padding: 8px;
+  border: 1px solid rgba(137, 180, 250, 0.3);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* ============================================
+   GROUPS (DRAWERS)
+   ============================================ */
+
+.system-info-item,
+.tray-group-item {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#custom-expand-icon {
+  padding: 5px 10px;
+  transition: all 0.3s ease;
+}
+
+#custom-expand-icon:hover {
+  color: #89b4fa;
+}
+
+/* ============================================
+   TOOLTIPS
+   ============================================ */
+
+tooltip {
+  background: rgba(30, 30, 46, 0.95);
+  border-radius: 12px;
+  padding: 10px 14px;
+  border: 1px solid rgba(137, 180, 250, 0.3);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+tooltip label {
+  color: #cdd6f4;
+  font-weight: 500;
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+.hidden {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
